@@ -1,0 +1,38 @@
+<Window x:Class="EyeCare.Views.PreBreakToastWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Width="330" Height="132"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        ResizeMode="NoResize">
+    <Border CornerRadius="12" Background="#E818222D" BorderBrush="#4438BDF8" BorderThickness="1" Padding="16">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <StackPanel Orientation="Horizontal" Grid.Row="0">
+                <Ellipse Width="10" Height="10" Fill="#38BDF8" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                <TextBlock Text="即将进入护眼休息" Foreground="#F1F5F9" FontSize="14" FontWeight="SemiBold"/>
+            </StackPanel>
+
+            <TextBlock x:Name="CountdownText" Grid.Row="1" Text="15 秒后开始远眺休息，请准备保存手头工作"
+                       Foreground="#94A3B8" FontSize="12" TextWrapping="Wrap" Margin="0,8,0,0"/>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Row="2" Margin="0,10,0,0">
+                <Button x:Name="PostponeBtn" Content="推迟 5 分钟" Click="OnPostponeClick"
+                        Padding="12,5" Margin="0,0,8,0" Background="#253344" Foreground="#E2E8F0"
+                        BorderThickness="0" Cursor="Hand"/>
+                <Button x:Name="SkipBtn" Content="跳过本次" Click="OnSkipClick"
+                        Padding="12,5" Background="#1E293B" Foreground="#94A3B8"
+                        BorderThickness="0" Cursor="Hand"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>
